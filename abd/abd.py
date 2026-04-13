@@ -341,7 +341,7 @@ def _update_q(states: AffineBodyStates, dq: wp.array(dtype = vec3), alpha: scala
     q1 = states.A[i][0] - dq[i * 4 + 1] * alpha
     q2 = states.A[i][1] - dq[i * 4 + 2] * alpha
     q3 = states.A[i][2] - dq[i * 4 + 3] * alpha
-    states.A[i] = wp.transpose(mat33(q1, q2, q3))
+    states.A[i] = wp.matrix_from_rows(q1, q2, q3)
 
 @wp.kernel
 def _update_qk(states: AffineBodyStates, dq: wp.array(dtype = vec3), alpha: scalar):
@@ -350,7 +350,7 @@ def _update_qk(states: AffineBodyStates, dq: wp.array(dtype = vec3), alpha: scal
     q1 = states.A[i][0] - dq[i * 4 + 1] * alpha
     q2 = states.A[i][1] - dq[i * 4 + 2] * alpha
     q3 = states.A[i][2] - dq[i * 4 + 3] * alpha
-    states.Ak[i] = wp.transpose(mat33(q1, q2, q3))
+    states.Ak[i] = wp.matrix_from_rows(q1, q2, q3)
 
 @wp.kernel
 def _update_q0qdot(states: AffineBodyStates):

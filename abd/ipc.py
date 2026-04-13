@@ -52,13 +52,19 @@ class IPCContactEnergy:
         pass
 
     def gh(self, inputs):
-
         pt_list, ee_list, vg_list, nij, bodies, g, blocks = inputs
         dim = vg_list.shape[0]
+        
+        n_bodies = bodies.shape[0]
+        highlight = np.array([False for _ in range(n_bodies)])
+        if pt:
+            highlight = ipc_term_pt(nij, pt_list, bodies, g, blocks)
+        if ee:
 
-        highlight = ipc_term_pt(nij, pt_list, bodies, g, blocks)
-        highlight = ipc_term_ee(nij, ee_list, bodies, g, blocks)
-        wp.launch(ipc_term_vg, dim = (dim, ), inputs = [vg_list, bodies, g, blocks])
+            highlight = ipc_term_ee(nij, ee_list, bodies, g, blocks)
+        if vg:
+            wp.launch(ipc_term_vg, dim = (dim, ), inputs = [vg_list, bodies, g, blocks])
+
         return highlight
 
     

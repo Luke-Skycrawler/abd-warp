@@ -85,9 +85,9 @@ def intersection_ground(lowers: wp.array(dtype = vec3), bvh_list: wp.array(dtype
 @wp.kernel
 def intersection_prims(ij_list: wp.array(dtype = wp.vec2i), bvhs1: wp.array(dtype = Any), bvhs2: wp.array(dtype = Any), prim_list: wp.array(dtype = vec5i), prim_meta: Any, pt: int):
     i = wp.tid()
-    ii = wp.select(pt == 1, i, i // 2)
+    ii = wp.where(pt == 1, i // 2, i)
     ij = ij_list[ii]
-    I = wp.select(pt == 1 and i % 2 == 1, ij[0], ij[1])
+    I = wp.where(pt == 1 and i % 2 == 1, ij[1], ij[0])
     J = ij[0] + ij[1] - I
     
     for pi in range(bvhs1[I].lowers.shape[0]):

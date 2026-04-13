@@ -171,13 +171,13 @@ def ipc_term_pt(nij, pt_list, bodies, grad, blocks):
                 pt_grad *= B_
                 g *= B_
 
-                print(
-                    # "hessian (psd projected) = ", Hipc,
-                    # "gradient = ", pt_grad, 
-                    # "ref = ", Hipc_ref, g_ref, 
-                    "diff =", np.max(np.abs(Hipc - Hipc_ref)), np.max(np.abs(pt_grad - g_ref)))
+                # print(
+                #     # "hessian (psd projected) = ", Hipc,
+                #     # "gradient = ", pt_grad, 
+                #     # "ref = ", Hipc_ref, g_ref, 
+                #     "diff =", np.max(np.abs(Hipc - Hipc_ref)), np.max(np.abs(pt_grad - g_ref)))
                 # H12 tested
-                Hi, Hj, Hij = JTH12J(Hipc, Jpnp[i], Jtnp[i])
+                Hi, Hj, Hij = JTH12J(Hpt, Jpnp[i], Jtnp[i])
 
                 gnp[i] = g
                 Hinp[i] = Hi
@@ -280,7 +280,7 @@ def _Q_lambda_pt(pt_list: wp.array(dtype = vec5i), bodies: wp.array(dtype =Any),
     q[i, 4 * 3 + 2] = gl2 * scalar(2.0) * l
 
 @wp.kernel
-def _dcdx(pt_list: wp.array(dtype = vec5i), bodies: wp.array(dtype = Any), ret: wp.array2d(dtype = mat34)):
+def _dcdx(pt_list: wp.array(dtype = vec5i), bodies: wp.array(dtype = Any), ret: wp.array(dtype = mat34)):
     i = wp.tid()
     x0, x1, x2, x3 = fetch_pt(pt_list[i], bodies)
     dcdx_simple = dcvfdx_s(x0, x1, x2, x3)

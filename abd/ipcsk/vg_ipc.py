@@ -21,11 +21,11 @@ def ipc_term_vg(vg_list: wp.array(dtype = wp.vec2i),
 
     os = b * 16
     for ii in range(4):
-        theta_ii = wp.select(ii == 0, vtile[ii - 1], scalar(1.0))
+        theta_ii = wp.where(ii == 0, scalar(1.0), vtile[ii - 1])
         wp.atomic_add(g, 4 * b + ii, d * scalar(2.0) * nabla_d * theta_ii * dbdd)
         # g[4 * b + ii] += d * scalar(2.0) * nabla_d * theta_ii 
         for jj in range(4):
-            theta_jj = wp.select(jj == 0, vtile[jj - 1], scalar(1.0))
+            theta_jj = wp.where(jj == 0, scalar(1.0), vtile[jj - 1])
             
             nabla_d_nabla_dT = wp.outer(nabla_d, nabla_d)
 

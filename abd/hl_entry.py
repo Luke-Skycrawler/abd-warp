@@ -86,17 +86,18 @@ if __name__ == "__main__":
     def test():
         wp.launch(test_vf, 1, inputs = [x, dcdx_delta, ret, d2Psi, dcdx_simple])
         # wp.launch(test_ee, 1, inputs = [x, dcdx_delta, ret, d2Psi, dcdx_simple])
-        print(ret.numpy())
+        # print(ret.numpy())
         ret.zero_()
         wp.launch(d2Psidx2, (4, 4), inputs = [ret, d2Psi, dcdx_simple, dcdx_delta])
-        print(ret.numpy())
+        # print(to_numpy(ret))
 
 
         wp.launch(verify_eig_sys_vf, 1, inputs = [x, q, lam])
         Q = q.numpy().reshape(9, 9).T
         Lambda = np.diag(lam.numpy().reshape(9))
-        # print(Q)
-        # print(Lambda)
+
+        print("Q = \n", Q)
+        print("Lambda = \n", Lambda)
         # print(Q @ Lambda)
         # assemble H from numpy
         _dc_s = dcdx_simple.numpy().reshape(3, 4)
@@ -114,9 +115,10 @@ if __name__ == "__main__":
         
         H = dc_s.T @ d2Psidc @ dc_s - dc_d.T @ d2Psidc @ dc_d
         H2 = dc_d.T @ d2Psidc @ dc_d
-        print(dc_d, d2Psidc)
-        print(H2)
+        # print(dc_d, d2Psidc)
+        # print(H2)
 
+        # print("diff = ")
         # print(d2Psidc @ Q - Q @ Lambda)
         d2Psidc1 = project_psd(d2Psidc, Q, Lambda)
         d2Psidc2 = project_psd(-d2Psidc, Q, -Lambda)
@@ -127,13 +129,18 @@ if __name__ == "__main__":
         Q_inv = diaginv @ Q.T
 
         # print(Q_inv @ Q)
-        print(Q_inv @ d2Psidc @ Q)
+        # print("Q_inv K Q = ")
+        # print(Q_inv @ d2Psidc @ Q)
+
         # print(Q_inv @ d2Psidc1 @ Q)
         # print(Q_inv @ d2Psidc2 @ Q)
         # print(np.diag(Q.T @ d2Psidc1 @ Q))
         # print(Q.T @ Q)
+        print("Q Lam Q_inv = ")
         print(Q @ Lambda @ Q_inv)
-        print(d2Psidc)
+        print("diff = ")
+        print(Q @ Lambda @ Q_inv - d2Psidc)
+        # print(d2Psidc)
 
         # Q = Q[:, : 5]
         # Lambda = Lambda[:5, : 5]

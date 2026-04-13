@@ -37,7 +37,7 @@ def bvh_triangles(dialation: scalar, V: wp.array(dtype = vec3), F: wp.array2d(dt
     v2 = V[F[tid, 1]]
     v3 = V[F[tid, 2]]
 
-    triangle = mat33(v1, v2, v3)
+    triangle = wp.matrix_from_cols(v1, v2, v3)
     lx = wp.min(triangle[0])
     ly = wp.min(triangle[1])
     lz = wp.min(triangle[2])
@@ -56,7 +56,7 @@ def bvh_edges(dialation: scalar, V: wp.array(dtype = vec3), E: wp.array2d(dtype 
     v0 = V[E[eid, 0]]
     v1 = V[E[eid, 1]]
 
-    edge = mat32f(v0, v1)
+    edge = wp.matrix_from_cols(v0, v1)
     lx = wp.min(edge[0])
     ly = wp.min(edge[1])
     lz = wp.min(edge[2])
@@ -234,7 +234,7 @@ def bvh_triangle_trajectory(V: wp.array(dtype = vec3), F: wp.array2d(dtype = int
     v2 = V[F[tid, 1]]
     v3 = V[F[tid, 2]]
 
-    triangle = mat33(v1, v2, v3)
+    triangle = wp.matrix_from_cols(v1, v2, v3)
     lx = wp.min(triangle[0])
     ly = wp.min(triangle[1])
     lz = wp.min(triangle[2])
@@ -257,7 +257,7 @@ def bvh_edge_trajectory(V: wp.array(dtype = vec3), E: wp.array2d(dtype = int), u
     v0 = V[E[eid, 0]]
     v1 = V[E[eid, 1]]
 
-    edge = mat32f(v0, v1)
+    edge = wp.matrix_from_cols(v0, v1)
     lx = wp.min(edge[0])
     ly = wp.min(edge[1])
     lz = wp.min(edge[2])

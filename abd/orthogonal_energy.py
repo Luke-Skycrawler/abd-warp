@@ -46,7 +46,7 @@ def energy_ortho(A: mat33) -> scalar:
     e = scalar(0.0)
     for i in range(3):
         for j in range(3):
-            term = wp.dot(A[i], A[j]) - scalar(wp.select(i == j, 0.0, 1.0))
+            term = wp.dot(A[i], A[j]) - scalar(wp.where(i == j, 1.0, 0.0))
             e += term * term
     return e * stiffness
             
@@ -88,7 +88,7 @@ def bsr_hessian_inertia(blocks: wp.array(dtype = mat33), states: AffineBodyState
     os = i * 16
     for ii in range(4):
         for jj in range(4):
-            m = wp.select(ii == jj, scalar(0.0), wp.select(ii == 0, I0, mass))
+            m = wp.where(ii == jj, wp.where(ii == 0, mass, I0), scalar(0.0))
             I = vec3(m)
             dh =wp.diag(I)
             if ii > 0 and jj > 0:
@@ -174,7 +174,7 @@ def _update_q(states: AffineBodyStates, dq: wp.array(dtype = vec3)):
     q1 = states.A[i][0] - dq[i * 4 + 1]
     q2 = states.A[i][1] - dq[i * 4 + 2]
     q3 = states.A[i][2] - dq[i * 4 + 3]
-    states.A[i] = wp.transpose(mat33(q1, q2, q3))
+    states.A[i] = wp.matrix_from_rows(q1, q2, q3)
     # states.A[i] = mat33(q1, q2, q3)
 
 @wp.kernel

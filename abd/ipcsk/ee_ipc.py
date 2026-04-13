@@ -126,12 +126,12 @@ def ipc_term_ee(nij, ee_list, bodies, grad, blocks):
                             
                             
                             
-                Hipc = Hee * B_ + np.outer(ee_grad, ee_grad) * B__ 
+                # Hipc = Hee * B_ + np.outer(ee_grad, ee_grad) * B__ 
 
                 g = JTg(Jeinp[i], Jejnp[i], ee_grad)
                 g *= B_
                 # H12 tested
-                Hi, Hj, Hij = JTH12J(Hipc, Jeinp[i], Jejnp[i])
+                Hi, Hj, Hij = JTH12J(Hee, Jeinp[i], Jejnp[i])
 
                 gnp[i] = g
                 Hinp[i] = Hi
@@ -211,7 +211,7 @@ def extract_JeiJej(ee_list: wp.array(dtype = vec5i), bodies: wp.array(dtype = An
     )
 
 @wp.kernel
-def _dcdx(ee_list: wp.array(dtype = vec5i), bodies: wp.array(dtype = Any), ret: wp.array2d(dtype = mat34)):
+def _dcdx(ee_list: wp.array(dtype = vec5i), bodies: wp.array(dtype = Any), ret: wp.array(dtype = mat34)):
     i = wp.tid()
     x0, x1, x2, x3 = fetch_ee(ee_list[i], bodies)
     dcdx_simple = dceedx_s(x0, x1, x2, x3)
