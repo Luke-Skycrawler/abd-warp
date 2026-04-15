@@ -45,7 +45,7 @@ def energy_ortho(A: wp.mat33) -> float:
     e = float(0.0)
     for i in range(3):
         for j in range(3):
-            term = wp.dot(A[i], A[j]) - wp.select(i == j, 0.0, 1.0)
+            term = wp.dot(A[i], A[j]) - wp.where(i == j, 1.0, 0.0)
             e += term * term
     return e * kappa
             
@@ -86,7 +86,7 @@ def bsr_hessian_inertia(bsr: BSR, states: AffineBodyStates):
     os = offset(i, i, bsr)
     for ii in range(4):
         for jj in range(4):
-            m = wp.select(ii == jj, 0.0, wp.select(ii == 0, I0, mass))
+            m = wp.where(ii == jj, wp.where(ii == 0, mass, I0), 0.0)
             I = wp.vec3(m)
             dh =wp.diag(I)
             if ii > 0 and jj > 0:

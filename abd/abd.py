@@ -9,6 +9,10 @@ from orthogonal_energy import InertialEnergy
 
 # temporary
 from orthogonal_energy import _init, _set_triplets
+mat33 = wp.mat33d
+vec3 = wp.vec3d
+
+
 
 class AffineBodySimulator(BaseSimulator):
 
@@ -214,7 +218,7 @@ if __name__ == "__main__":
         frame += 1
             
         ps.frame_tick()
-        
+    ps.show()
         
         
 

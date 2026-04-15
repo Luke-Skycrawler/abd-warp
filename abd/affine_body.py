@@ -8,8 +8,6 @@ class AffineBodyStates:
     A: wp.array(dtype = wp.mat33)
     p: wp.array(dtype = wp.vec3)
     
-    Ak: wp.array(dtype = wp.mat33)
-    pk: wp.array(dtype = wp.vec3)
     
     Adot: wp.array(dtype = wp.mat33)
     pdot: wp.array(dtype = wp.vec3)
@@ -24,8 +22,6 @@ def affine_body_states_empty(n_bodies):
     states.A = wp.zeros(n_bodies, dtype = wp.mat33)
     states.p = wp.zeros(n_bodies, dtype = wp.vec3)
 
-    states.Ak = wp.zeros_like(states.A)
-    states.pk = wp.zeros_like(states.p)
 
     states.A0 = wp.zeros_like(states.A)
     states.p0 = wp.zeros_like(states.p)

@@ -2,7 +2,7 @@ from .scene import KineticMesh, Scene
 import json
 import os
 import numpy as np
-import pyHouGeoIO as hou
+# import pyHouGeoIO as hou
 import polyscope as ps
 
 class BaseSimulator:
