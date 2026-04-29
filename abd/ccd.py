@@ -58,15 +58,15 @@ def build_and_solve_4_points_coplanar(
     p0_t0: vec3, p1_t0: vec3, p2_t0: vec3, p3_t0: vec3,
     p0_t1: vec3, p1_t1: vec3, p2_t1: vec3, p3_t1: vec3
 ):
-    a1 = mat33(p1_t1, p2_t1, p3_t1)
-    a2 = mat33(p0_t1, p2_t1, p3_t1)
-    a3 = mat33(p0_t1, p1_t1, p3_t1)
-    a4 = mat33(p0_t1, p1_t1, p2_t1)
+    a1 = wp.matrix_from_cols(p1_t1, p2_t1, p3_t1)
+    a2 = wp.matrix_from_cols(p0_t1, p2_t1, p3_t1)
+    a3 = wp.matrix_from_cols(p0_t1, p1_t1, p3_t1)
+    a4 = wp.matrix_from_cols(p0_t1, p1_t1, p2_t1)
 
-    b1 = mat33(p1_t0, p2_t0, p3_t0)
-    b2 = mat33(p0_t0, p2_t0, p3_t0)
-    b3 = mat33(p0_t0, p1_t0, p3_t0)
-    b4 = mat33(p0_t0, p1_t0, p2_t0)
+    b1 = wp.matrix_from_cols(p1_t0, p2_t0, p3_t0)
+    b2 = wp.matrix_from_cols(p0_t0, p2_t0, p3_t0)
+    b3 = wp.matrix_from_cols(p0_t0, p1_t0, p3_t0)
+    b4 = wp.matrix_from_cols(p0_t0, p1_t0, p2_t0)
 
     a1 -= b1
     a2 -= b2
@@ -75,14 +75,15 @@ def build_and_solve_4_points_coplanar(
 
     t = det_polynomial(a1, b1) - det_polynomial(a2, b2) + det_polynomial(a3, b3) - det_polynomial(a4, b4)
 
-    found, roots = cubic_roots(t, 0.0, 1.0)
+    found, roots = cubic_roots(t, scalar(0.0), scalar(1.0))
     return found, roots
 
 
 @wp.func
 def det_polynomial(a: mat33, b: mat33) -> vec4:
-    pos_polynomial = vec4(0.0, 0.0, 0.0, 0.0)
-    neg_polynomial = vec4(0.0, 0.0, 0.0, 0.0)
+    z = scalar(0.0)
+    pos_polynomial = vec4()
+    neg_polynomial = vec4()
 
     c11c22c33 = mat23(
         a[0, 0], a[1, 1], a[2, 2],
@@ -151,7 +152,7 @@ def pt_collision_time(
             break
 
     if not true_root:
-        root = 1.0
+        root = scalar(1.0)
 
     return root
 
@@ -181,7 +182,7 @@ def ee_collision_time(
             break
 
     if not true_root:
-        root = 1.0
+        root = scalar(1.0)
 
     return root
         
